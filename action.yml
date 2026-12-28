@@ -1,0 +1,32 @@
+name: "Zinn Hub Jobs and Launches"
+description: "Keep a list of new tech jobs, or today's product launches, up to date in your README or any other text file."
+author: "Zinn Digital"
+branding:
+  icon: "list"
+  color: "yellow"
+
+inputs:
+  show:
+    description: "What to list: jobs or launches."
+    required: false
+    default: "jobs"
+  search:
+    description: "Only entries with these words, for example: react developer. Empty = the newest jobs, or today's launches by votes."
+    required: false
+    default: ""
+  count:
+    description: "How many entries, 1 to 20."
+    required: false
+    default: "5"
+  file:
+    description: "The file to update, inside the repository. It must hold the two marker lines (see the README)."
+    required: false
+    default: "README.md"
+
+outputs:
+  changed:
+    description: "true when the file was changed, else false. Commit the file in a later step."
+
+runs:
+  using: "node24"
+  main: "index.mjs"
